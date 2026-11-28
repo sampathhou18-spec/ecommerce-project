@@ -1,27 +1,26 @@
 import { useState, useEffect } from "react";
 import "./HomePage.css";
 import HeaderComponent from "../Components/HeaderComponent";
+import axios from "axios";
 
 const HomePage = () => {
   const [products, setProducts] = useState([]);
 
-  //   fetch("http://localhost:3000/api/products").then((res) => {
-  //     res
-  //       .json()
-  //       .then((data) => console.log(data))
-  //       .catch((err) => console.log(err));
+  //   axios.get("http://localhost:3000/api/products").then((res) => {
+  //     console.log(res.data);
+  //     // setProducts(res.data);
   //   });
 
   useEffect(() => {
     async function fetchProducts() {
       try {
-        const res = await fetch("http://localhost:3000/api/products");
+        const res = await axios.get("http://localhost:3000/api/products");
 
         if (!res.ok) throw new Error("Failed to fetch products");
 
-        const data = await res.json();
-        setProducts(data);
-        console.log(data);
+        //   const data = await res.json();
+        setProducts(res.data);
+        console.log(res.data);
       } catch (err) {
         console.error("Error fetching products:", err);
       }
