@@ -12,19 +12,24 @@ const HomePage = () => {
   //   });
 
   useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const res = await axios.get("http://localhost:3000/api/products");
+    const fetchProducts = async () => {
+      const res = await axios.get("http://localhost:3000/api/products");
+      setProducts(res.data);
+    };
 
-        if (!res.ok) throw new Error("Failed to fetch products");
+    // async function fetchProducts() {
+    //   try {
+    //     const res = await axios.get("http://localhost:3000/api/products");
 
-        //   const data = await res.json();
-        setProducts(res.data);
-        console.log(res.data);
-      } catch (err) {
-        console.error("Error fetching products:", err);
-      }
-    }
+    //     if (!res.ok) throw new Error("Failed to fetch products");
+
+    //     //   const data = await res.json();
+    //     setProducts(res.data);
+    //     console.log(res.data);
+    //   } catch (err) {
+    //     console.error("Error fetching products:", err);
+    //   }
+    // }
     fetchProducts();
   }, []);
 
