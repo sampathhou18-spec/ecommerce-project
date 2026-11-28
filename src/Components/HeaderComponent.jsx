@@ -1,7 +1,12 @@
 import React from "react";
 import "./header.css";
 
-const HeaderComponent = () => {
+const HeaderComponent = ({ props }) => {
+  let count = 0;
+
+  props.forEach((item) => {
+    count += item.quantity;
+  });
   return (
     <div className="header">
       <div className="left-section">
@@ -26,7 +31,7 @@ const HeaderComponent = () => {
 
         <a className="cart-link header-link" href="/checkout">
           <img className="cart-icon" src="images/icons/cart-icon.png" />
-          <div className="cart-quantity">3</div>
+          <div className="cart-quantity">{count}</div>
           <div className="cart-text">Cart</div>
         </a>
       </div>

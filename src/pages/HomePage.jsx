@@ -5,6 +5,7 @@ import axios from "axios";
 
 const HomePage = () => {
   const [products, setProducts] = useState([]);
+  const [cartItems, setCartItems] = useState([]);
 
   //   axios.get("http://localhost:3000/api/products").then((res) => {
   //     console.log(res.data);
@@ -15,6 +16,11 @@ const HomePage = () => {
     axios.get("http://localhost:3000/api/products").then((res) => {
       console.log(res.data);
       setProducts(res.data);
+    });
+
+    axios.get("http://localhost:3000/api/cart-items").then((res) => {
+      console.log(res.data);
+      setCartItems(res.data);
     });
 
     // const fetchProducts = async () => {
@@ -41,7 +47,7 @@ const HomePage = () => {
   return (
     <>
       <title>Ecommerce Project</title>
-      <HeaderComponent />
+      <HeaderComponent props={cartItems} />
 
       <div className="home-page">
         <div className="products-grid">
