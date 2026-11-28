@@ -1,12 +1,13 @@
 import React from "react";
 import HomePage from "./pages/HomePage";
 import { Routes, Route } from "react-router";
+import CheckOutPage from "./pages/CheckOutPage";
 
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="checkOut" element={<div>Checkout</div>} />
+      <Route path="/" Component={HomePage} />
+      <Route path="checkOut" element={<CheckOutPage />} />
     </Routes>
   );
 };
