@@ -7,7 +7,7 @@ const App = () => {
   return (
     <Routes>
       <Route path="/" Component={HomePage} />
-      <Route path="checkOut" element={<CheckOutPage />} />
+      <Route path="checkout" element={<CheckOutPage />} />
     </Routes>
   );
 };
