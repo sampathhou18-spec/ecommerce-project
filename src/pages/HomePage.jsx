@@ -12,10 +12,15 @@ const HomePage = () => {
   //   });
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      const res = await axios.get("http://localhost:3000/api/products");
+    axios.get("http://localhost:3000/api/products").then((res) => {
+      console.log(res.data);
       setProducts(res.data);
-    };
+    });
+
+    // const fetchProducts = async () => {
+    //   const res = await axios.get("http://localhost:3000/api/products");
+    //   setProducts(res.data);
+    // };
 
     // async function fetchProducts() {
     //   try {
@@ -30,7 +35,7 @@ const HomePage = () => {
     //     console.error("Error fetching products:", err);
     //   }
     // }
-    fetchProducts();
+    // fetchProducts();
   }, []);
 
   return (
