@@ -1,9 +1,34 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import "./HomePage.css";
 import HeaderComponent from "../Components/HeaderComponent";
-import { products } from "../../Starting-code/data/products.js";
 
 const HomePage = () => {
+  const [products, setProducts] = useState([]);
+
+  //   fetch("http://localhost:3000/api/products").then((res) => {
+  //     res
+  //       .json()
+  //       .then((data) => console.log(data))
+  //       .catch((err) => console.log(err));
+  //   });
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const res = await fetch("http://localhost:3000/api/products");
+
+        if (!res.ok) throw new Error("Failed to fetch products");
+
+        const data = await res.json();
+        setProducts(data);
+        console.log(data);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    }
+    fetchProducts();
+  }, []);
+
   return (
     <>
       <title>Ecommerce Project</title>
@@ -13,7 +38,7 @@ const HomePage = () => {
         <div className="products-grid">
           {products.map((product) => {
             return (
-              <div className="product-container">
+              <div key={product.id} className="product-container">
                 <div className="product-image-container">
                   <img className="product-image" src={product.image} />
                 </div>
