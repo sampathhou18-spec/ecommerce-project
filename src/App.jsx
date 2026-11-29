@@ -28,7 +28,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<HomePage props={cartItems} />} />
       <Route path="checkout" element={<CheckOutPage props={cartItems} />} />
-      <Route path="orders" element={<OrdersPage />} />
+      <Route path="orders" element={<OrdersPage props={cartItems} />} />
     </Routes>
   );
 };
