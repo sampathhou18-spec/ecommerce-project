@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import "./HomePage.css";
 import HeaderComponent from "../Components/HeaderComponent";
 import axios from "axios";
+import { formatMoney } from "../Utils/money";
 
-const HomePage = () => {
+const HomePage = ({ props }) => {
   const [products, setProducts] = useState([]);
-  const [cartItems, setCartItems] = useState([]);
 
   //   axios.get("http://localhost:3000/api/products").then((res) => {
   //     console.log(res.data);
@@ -16,11 +16,6 @@ const HomePage = () => {
     axios.get("http://localhost:3000/api/products").then((res) => {
       console.log(res.data);
       setProducts(res.data);
-    });
-
-    axios.get("http://localhost:3000/api/cart-items").then((res) => {
-      console.log(res.data);
-      setCartItems(res.data);
     });
 
     // const fetchProducts = async () => {
@@ -47,7 +42,7 @@ const HomePage = () => {
   return (
     <>
       <title>Ecommerce Project</title>
-      <HeaderComponent props={cartItems} />
+      <HeaderComponent props={props} />
 
       <div className="home-page">
         <div className="products-grid">
@@ -73,7 +68,7 @@ const HomePage = () => {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
