@@ -1,10 +1,10 @@
 import React from "react";
 import "./OrdersPage.css";
-import HeaderComponent from "../Components/HeaderComponent";
+import HeaderComponent from "../../Components/HeaderComponent";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
-import { formatMoney } from "../Utils/money";
+import { formatMoney } from "../../Utils/money";
 
 const OrdersPage = ({ props }) => {
   const [orders, setOrders] = useState([]);

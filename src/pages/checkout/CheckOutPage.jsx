@@ -1,8 +1,8 @@
 import React from "react";
 import "./checkout-header.css";
 import "./CheckOutPage.css";
-import HeaderComponent from "../Components/HeaderComponent";
-import { formatMoney } from "../Utils/money";
+import HeaderComponent from "../../Components/HeaderComponent";
+import { formatMoney } from "../../Utils/money";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
